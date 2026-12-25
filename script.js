@@ -108,32 +108,20 @@ $("password").addEventListener("keydown", event => {
 // ==============================================
 // 3. NIGHT MODE
 // ==============================================
+
 function toggleNight() {
-    const isNight = document.body.classList.toggle("night");
+  document.body.classList.toggle("night");
 
-    localStorage.setItem("khushiNight", isNight ? "true" : "false");
-
-    const button = document.getElementById("themeButton");
-
-    if (button) {
-        button.textContent = isNight ? "☀️ Day Mode" : "🌙 Night Mode";
-    }
+  localStorage.setItem(
+    "khushiNight",
+    document.body.classList.contains("night")
+  );
 }
 
-// Restore previously selected theme
-function loadTheme() {
-    const isNight = localStorage.getItem("khushiNight") === "true";
-
-    document.body.classList.toggle("night", isNight);
-
-    const button = document.getElementById("themeButton");
-
-    if (button) {
-        button.textContent = isNight ? "☀️ Day Mode" : "🌙 Night Mode";
-    }
+if (localStorage.getItem("khushiNight") === "true") {
+  document.body.classList.add("night");
 }
 
-document.addEventListener("DOMContentLoaded", loadTheme);
 // ==============================================
 // 4. SOUND EFFECTS
 // ==============================================
